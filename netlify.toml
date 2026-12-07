@@ -25,6 +25,11 @@
   status = 301
 
 [[redirects]]
+  from = "/cursosgratis"
+  to = "/cursosgratis/"
+  status = 301
+
+[[redirects]]
   from = "/api/webinar-lead"
   to = "/.netlify/functions/webinar-lead"
   status = 200

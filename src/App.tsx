@@ -31,7 +31,6 @@ import LegalContratoMarco, { LegalContratoMarcoRedirect } from "./pages/LegalCon
 import LegalOrdenServicio, { LegalOrdenServicioRedirect } from "./pages/LegalOrdenServicio";
 import Contratar from "./pages/Contratar";
 import ContratarConfirmacion from "./pages/ContratarConfirmacion";
-import CursosGratis from "./pages/CursosGratis";
 import { PRICING_VISIBLE } from "@/config/featureFlags";
 
 const queryClient = new QueryClient();
@@ -71,7 +70,6 @@ const AppContent = () => (
       <Route path="/contratar" element={<Contratar />} />
       <Route path="/contratar/confirmacion" element={<ContratarConfirmacion />} />
       <Route path="/privacidad" element={<Privacidad />} />
-      <Route path="/cursosgratis" element={<CursosGratis />} />
       <Route path="/blog" element={<Blog />} />
       <Route path="/blog/:slug" element={<BlogPost />} />
       <Route path="*" element={<NotFound />} />
