@@ -22,7 +22,7 @@ input::placeholder,textarea::placeholder{color:#8A8A8A}
 .kicker{display:inline-flex;align-items:center;margin:40px 0 0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2}
 h1{margin:22px 0 0;max-width:16ch;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:300}
 h1 b{font-weight:500}
-.lead{margin:22px 0 0;max-width:560px;font-size:19px;line-height:1.45;font-weight:300;color:#D5D5D5}
+.lead{margin:22px 0 0;max-width:620px;font-size:20px;line-height:1.45;font-weight:400;color:#F3F3F3}
 .video{margin-top:40px;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(0,0,0,.45);outline:1px solid rgba(255,255,255,.14)}
 .video iframe{width:100%;height:100%;border:none;display:block}
 .rest{padding:56px 0 88px}
@@ -51,6 +51,10 @@ h1 b{font-weight:500}
 .contact{display:flex;flex-wrap:wrap;gap:10px}
 .contact a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #111;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500}
 .contact a:hover{background:#111;color:#fff}
+.ig{gap:10px;min-height:58px;padding:5px 18px 5px 5px;background:#111;color:#fff;border-color:#111}
+.ig:hover{background:#2A2A2A;color:#fff}
+.ig-photo{width:46px;height:46px;border-radius:999px;padding:2px;background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7);flex:none}
+.ig-photo img{width:100%;height:100%;border-radius:999px;object-fit:cover;object-position:center 15%;display:block;border:2px solid #fff}
 .error{font-size:14px;color:#9B1C1C;text-align:center;margin:0}
 @media (max-width:700px){
   .screen{padding:24px 0 48px}
@@ -68,7 +72,7 @@ h1 b{font-weight:500}
 <a href="https://closwork.com/"><img src="/webinar/assets/logo-white.svg" alt="Closwork" style="height:30px;width:auto;display:block"></a>
 <p class="kicker">Workshop</p>
 <h1 id="titulo">Bienvenido. <b>Hoy vas a ver algo de mucho valor.</b></h1>
-<p class="lead">Qué bueno que estés aquí. Tómalo con calma: esto te deja más claro cómo integrar closers sin volver a apostar a ciegas.</p>
+<p class="lead">Haz clic en play para iniciar el workshop. Ten a la mano lápiz y papel.</p>
 <div class="video">
 <iframe src="https://player.mux.com/dV2D54KJeG01SBck5Zrjj4esQ4NJ1SzqF01zoeCjHJqCw" title="Workshop Closwork" style="width: 100%; border: none; aspect-ratio: 16/9;" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
 </div>
@@ -97,7 +101,7 @@ h1 b{font-weight:500}
 <p>Aquí estoy, directo.</p>
 <div class="contact">
 <a href="mailto:kevin@closwork.com">kevin@closwork.com</a>
-<a href="https://www.instagram.com/_kevindalba/" target="_blank" rel="noopener">@_kevindalba</a>
+<a class="ig" href="https://www.instagram.com/_kevindalba/" target="_blank" rel="noopener"><span class="ig-photo"><img src="/webinar/assets/kevin.jpg" alt=""></span>@_kevindalba</a>
 </div>
 </section>
 
