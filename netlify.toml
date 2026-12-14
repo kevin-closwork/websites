@@ -30,8 +30,19 @@
   status = 301
 
 [[redirects]]
+  from = "/webinar/clase"
+  to = "/webinar/clase/"
+  status = 301
+
+[[redirects]]
   from = "/api/webinar-lead"
   to = "/.netlify/functions/webinar-lead"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/webinar-caso"
+  to = "/.netlify/functions/webinar-caso"
   status = 200
   force = true
 

@@ -1,5 +1,6 @@
 const LAUNCH_DATE = new Date("2026-12-14T00:00:00-06:00");
 const PAGE_URL = "https://closwork.com/webinar/";
+const CLASS_URL = "https://closwork.com/webinar/clase/";
 const GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Webinar%20gratuito%20Closwork&dates=20261214/20261215&ctz=America%2FMexico_City&details=El%2014%20de%20diciembre%20te%20mandamos%20el%20acceso%20por%20correo%20y%20WhatsApp.%0Ahttps%3A%2F%2Fcloswork.com%2Fwebinar%2F&location=https%3A%2F%2Fcloswork.com%2Fwebinar%2F";
 const OUTLOOK_CALENDAR_URL = "https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=2026-12-14&enddt=2026-12-15&allday=true&subject=Webinar%20gratuito%20Closwork&location=https%3A%2F%2Fcloswork.com%2Fwebinar%2F&body=El%2014%20de%20diciembre%20te%20mandamos%20el%20acceso%20por%20correo%20y%20WhatsApp.%0Ahttps%3A%2F%2Fcloswork.com%2Fwebinar%2F";
 const ICS_URL = "https://closwork.com/webinar/webinar.ics";
@@ -29,11 +30,11 @@ function firstName(nombre) {
 function confirmationCopy(live) {
   if (live) {
     return {
-      subject: "Tu registro al webinar de Closwork",
-      preheader: "Te mandamos el link del webinar por correo y WhatsApp.",
-      lead: "Tu registro está",
+      subject: "Tu workshop de Closwork ya está listo",
+      preheader: "Entra y mira el video ahora.",
+      lead: "Tu workshop ya está",
       accent: "listo.",
-      body: "Te mandamos el link del webinar a este correo y a tu WhatsApp.",
+      body: "Entra y míralo cuando quieras. El acceso también queda en este correo.",
     };
   }
   return {
@@ -90,7 +91,7 @@ function confirmationHtml(nombre, live) {
             ${escapeHtml(copy.body)}
           </td>
         </tr>
-        <tr>
+        ${live ? "" : `<tr>
           <td class="pad" style="padding:28px 36px 0;">
             <table role="presentation" cellpadding="0" cellspacing="0" style="border:1.5px solid #000000;border-radius:16px;">
               <tr>
@@ -111,10 +112,10 @@ function confirmationHtml(nombre, live) {
             &nbsp;&middot;&nbsp;
             <a href="${ICS_URL}" style="color:#000000;font-weight:700;text-decoration:underline;">Archivo</a>
           </td>
-        </tr>
+        </tr>`}
         <tr>
           <td class="pad" style="padding:22px 36px 8px;">
-            <a href="${PAGE_URL}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:52px;padding:0 26px;border-radius:999px;">Ver la página del webinar</a>
+            <a href="${live ? CLASS_URL : PAGE_URL}" style="display:inline-block;background:#000000;color:#ffffff;text-decoration:none;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:16px;font-weight:700;line-height:52px;padding:0 26px;border-radius:999px;">${live ? "Ver el workshop" : "Ver la página del webinar"}</a>
           </td>
         </tr>
         <tr>
@@ -141,15 +142,19 @@ function confirmationText(nombre, live) {
     "",
     copy.body,
     "",
-    "14 de diciembre",
-    "El link llega por correo y WhatsApp",
-    "",
-    "Agregar al calendario",
-    "Google: " + GOOGLE_CALENDAR_URL,
-    "Outlook: " + OUTLOOK_CALENDAR_URL,
-    "Archivo: " + ICS_URL,
-    "",
-    PAGE_URL,
+    ...(live
+      ? [CLASS_URL]
+      : [
+          "14 de diciembre",
+          "El link llega por correo y WhatsApp",
+          "",
+          "Agregar al calendario",
+          "Google: " + GOOGLE_CALENDAR_URL,
+          "Outlook: " + OUTLOOK_CALENDAR_URL,
+          "Archivo: " + ICS_URL,
+          "",
+          PAGE_URL,
+        ]),
     "",
     "Closwork",
   ].join("\n");
