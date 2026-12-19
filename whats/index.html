@@ -3,98 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Closwork — ¿Ya generas leads? Pon a alguien a cerrarlos.</title>
-<meta name="description" content="Closwork pone closers a comisión para cerrar los leads que ya generas. Sin sueldo fijo: pagas cuando venden.">
+<title>Closwork — Agenda una llamada</title>
+<meta name="description" content="Agenda una llamada con Closwork. Closers a comisión para cerrar los leads que ya generas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
+html{scroll-behavior:smooth}
 body{margin:0;background:#FFFFFF}
-a{color:#0A0A0A}a:hover{color:#3A3A3A}
+a{color:#0A0A0A}
 .cta{transition:background .15s ease, transform .15s ease}
 .cta:hover{transform:translateY(-1px)}
 .cta-dark:hover{background:#2A2A2A !important;color:#FFFFFF !important}
-.wa-dock{position:fixed;right:24px;top:50%;transform:translateY(-50%);z-index:50;display:flex;align-items:center;gap:12px}
-.wa-fab{animation:wa-bob 2.4s ease-in-out infinite}
-.wa-fab:hover{background:#1EBE5A !important;transform:scale(1.06)}
-.wa-ring{animation:wa-pulse 2s ease-out infinite}
-.wa-bubble{animation:wa-bubble-in .45s ease-out both,wa-bubble-float 2.6s ease-in-out .45s infinite}
-.wa-bubble::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;background:#FFFFFF;border-radius:2px;transform:rotate(45deg)}
-@keyframes wa-pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.7);opacity:0}}
-@keyframes wa-bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
-@keyframes wa-bubble-in{0%{opacity:0;transform:translateY(10px) scale(.92)}100%{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes wa-bubble-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@media (max-width:640px){
-  .wa-dock{right:16px;flex-direction:column;align-items:flex-end}
-  .wa-bubble::after{right:22px;top:auto;bottom:-6px;margin-top:0}
+.meetings-iframe-container{min-height:760px}
+.meetings-iframe-container iframe{width:100%;min-height:760px;border:0}
+.sticky-cta{display:none}
+@media (max-width:700px){
+  .sticky-cta{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:40;align-items:center;justify-content:center;min-height:54px;background:#0A0A0A;color:#FFFFFF;text-decoration:none;font-weight:600;font-size:16px;border-radius:999px;box-shadow:0 12px 28px rgba(0,0,0,.22)}
+  body{padding-bottom:86px}
+  .hero{padding-top:48px !important;padding-bottom:40px !important}
 }
-@media (prefers-reduced-motion: reduce){.wa-fab,.wa-ring,.wa-bubble{animation:none}}
 </style>
-<style>html{scroll-behavior:smooth}</style>
 </head>
 <body>
-<div style="font-family: 'Hanken Grotesk', 'Helvetica Neue', Helvetica, sans-serif; color: #0A0A0A; background: #FFFFFF; width: 100%; -webkit-font-smoothing: antialiased">
+<div style="font-family:'Hanken Grotesk','Helvetica Neue',Helvetica,sans-serif;color:#0A0A0A;background:#FFFFFF;width:100%;-webkit-font-smoothing:antialiased">
 
-<header style="border-bottom: 1px solid #E4E4E4">
-<div style="max-width: 880px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px">
-<div style="font-size: 26px; font-weight: 700; letter-spacing: -0.04em">Closwork.</div>
-<a class="cta cta-dark" href="https://api.whatsapp.com/send/?phone=523113731863&amp;text=Hola%2C+vi+el+mensaje+de+Daniel+en+LinkedIn.+Quiero+sumar+closers+a+mi+equipo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-size: 15px; font-weight: 600; border-radius: 999px">Hablar por WhatsApp</a>
+<header style="position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);border-bottom:1px solid #E4E4E4;backdrop-filter:blur(10px)">
+<div style="max-width:920px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px">
+<div style="font-size:26px;font-weight:700;letter-spacing:-0.04em">Closwork.</div>
+<a class="cta cta-dark" href="#agendar" style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:#0A0A0A;color:#FFFFFF;text-decoration:none;font-size:15px;font-weight:600;border-radius:999px">Agendar llamada</a>
 </div>
 </header>
 
-<section style="max-width: 880px; margin: 0 auto; padding: 88px 24px 72px; display: flex; flex-direction: column; gap: 24px">
-<h1 style="margin: 0; font-size: clamp(40px, 6vw, 76px); line-height: 1.02; letter-spacing: -0.04em; font-weight: 500; max-width: 16ch">¿Ya generas leads? <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.02em">Pon a alguien a cerrarlos.</span></h1>
-<p style="margin: 0; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.5; color: #3A3A3A; max-width: 34em">Closers con experiencia en tu tipo de venta. Trabajan a comisión: pagas cuando cierran, no por tenerlos en nómina.</p>
-<a class="cta cta-dark" href="https://api.whatsapp.com/send/?phone=523113731863&amp;text=Hola%2C+vi+el+mensaje+de+Daniel+en+LinkedIn.+Quiero+sumar+closers+a+mi+equipo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" style="display: inline-flex; align-self: flex-start; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; background: #0A0A0A; color: #FFFFFF; text-decoration: none; font-size: 17px; font-weight: 600; border-radius: 999px">Quiero un closer
+<section class="hero" style="max-width:920px;margin:0 auto;padding:72px 24px 56px;display:flex;flex-direction:column;gap:22px">
+<div style="align-self:flex-start;border:1.5px solid #0A0A0A;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:0.04em">LLAMADA DE 20 MINUTOS</div>
+<h1 style="margin:0;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-0.04em;font-weight:500;max-width:14ch">¿Ya generas leads? <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.02em">Pon a alguien a cerrarlos.</span></h1>
+<p style="margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#3A3A3A;max-width:34em">Closers con experiencia en tu tipo de venta. Trabajan a comisión: pagas cuando cierran. Elige un horario y lo vemos en la llamada.</p>
+<a class="cta cta-dark" href="#agendar" style="display:inline-flex;align-self:flex-start;align-items:center;gap:12px;min-height:56px;padding:0 28px;background:#0A0A0A;color:#FFFFFF;text-decoration:none;font-size:17px;font-weight:600;border-radius:999px">Agendar una llamada
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
+<p style="margin:0;font-size:14px;color:#5A5A5A">Sin sueldo fijo · Perfiles evaluados · 30 días de reemplazo</p>
 </section>
 
-<section id="solucion" style="background: #F5F5F5">
-<div style="max-width: 880px; margin: 0 auto; padding: 80px 24px; display: flex; flex-direction: column; gap: 28px">
-<h2 style="margin: 0; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.035em; font-weight: 500; max-width: 16ch">Te conseguimos a quien cierra. <span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400">Tú defines la comisión.</span></h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
-<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Sin sueldo fijo</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3A3A">El costo se mueve con las ventas cerradas.</p>
+<section style="background:#F5F5F5">
+<div style="max-width:920px;margin:0 auto;padding:64px 24px;display:flex;flex-direction:column;gap:24px">
+<h2 style="margin:0;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-0.035em;font-weight:500;max-width:16ch">Te conseguimos a quien cierra. <span style="font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400">Tú defines la comisión.</span></h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<div style="background:#FFFFFF;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:18px;font-weight:600">Sin sueldo fijo</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#3A3A3A">El costo se mueve con las ventas cerradas.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">Ya evaluados</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3A3A">Te presentamos perfiles para tu tipo de venta. Tú eliges.</p>
+<div style="background:#FFFFFF;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:18px;font-weight:600">Ya evaluados</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#3A3A3A">Te presentamos perfiles para tu tipo de venta. Tú eliges.</p>
 </div>
-<div style="background: #FFFFFF; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 8px">
-<h3 style="margin: 0; font-size: 18px; font-weight: 600">30 días de reemplazo</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #3A3A3A">Si no es el indicado, lo cambiamos sin costo.</p>
+<div style="background:#FFFFFF;border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:8px">
+<h3 style="margin:0;font-size:18px;font-weight:600">30 días de reemplazo</h3>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#3A3A3A">Si no es el indicado, lo cambiamos sin costo.</p>
 </div>
 </div>
 </div>
 </section>
 
-<section style="background: #0A0A0A; color: #FFFFFF">
-<div style="max-width: 880px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 20px">
-<h2 style="margin: 0; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.05; letter-spacing: -0.04em; font-weight: 500; max-width: 14ch">Cuéntanos qué vendes.</h2>
-<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #C8C8C8">Un asesor te atiende por WhatsApp.</p>
-<a class="cta" href="https://api.whatsapp.com/send/?phone=523113731863&amp;text=Hola%2C+vi+el+mensaje+de+Daniel+en+LinkedIn.+Quiero+sumar+closers+a+mi+equipo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 28px; background: #FFFFFF; color: #0A0A0A; text-decoration: none; font-size: 17px; font-weight: 600; border-radius: 999px">Hablar por WhatsApp
+<section id="agendar" style="max-width:920px;margin:0 auto;padding:72px 24px 40px;display:flex;flex-direction:column;gap:18px">
+<div style="align-self:flex-start;border:1.5px solid #0A0A0A;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;letter-spacing:0.04em">AGENDA</div>
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.04em;font-weight:500;max-width:14ch">Elige el horario que te quede.</h2>
+<p style="margin:0;font-size:18px;line-height:1.5;color:#3A3A3A;max-width:36em">En la llamada vemos qué vendes, cómo llegan tus leads y si un closer a comisión tiene sentido para ti.</p>
+<div style="background:#FFFFFF;border:1px solid #E4E4E4;border-radius:24px;overflow:hidden">
+<!-- Start of Meetings Embed Script -->
+<div class="meetings-iframe-container" data-src="https://meetings.hubspot.com/alfredo-perozo?embed=true"></div>
+<script type="text/javascript" src="https://static.hsappstatic.net/MeetingsEmbed/ex/MeetingsEmbedCode.js"></script>
+<!-- End of Meetings Embed Script -->
+</div>
+<p style="margin:0;font-size:14px;color:#5A5A5A">Si el calendario no carga, <a href="https://meetings.hubspot.com/alfredo-perozo" target="_blank" rel="noopener">ábrelo aquí</a>.</p>
+</section>
+
+<section style="background:#0A0A0A;color:#FFFFFF">
+<div style="max-width:920px;margin:0 auto;padding:72px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:18px">
+<h2 style="margin:0;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-0.04em;font-weight:500;max-width:14ch">Cuéntanos qué vendes.</h2>
+<p style="margin:0;font-size:19px;line-height:1.5;color:#C8C8C8">Agenda el horario y lo vemos en la llamada.</p>
+<a class="cta" href="#agendar" style="display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:0 28px;background:#FFFFFF;color:#0A0A0A;text-decoration:none;font-size:17px;font-weight:600;border-radius:999px">Agendar una llamada
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
 </a>
 </div>
 </section>
 
-<footer style="background: #0A0A0A; color: #B5B5B5; border-top: 1px solid #222222">
-<div style="max-width: 880px; margin: 0 auto; padding: 28px 24px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px">
+<footer style="background:#0A0A0A;color:#B5B5B5;border-top:1px solid #222222">
+<div style="max-width:920px;margin:0 auto;padding:28px 24px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px">
 <span>© 2026 CLOSWORK S.A.S.</span>
-<a href="https://www.closwork.com" target="_blank" rel="noopener" style="color: #B5B5B5">www.closwork.com</a>
+<a href="https://www.closwork.com" target="_blank" rel="noopener" style="color:#B5B5B5">www.closwork.com</a>
 </div>
 </footer>
 
-<div class="wa-dock">
-<a class="wa-bubble" href="https://api.whatsapp.com/send/?phone=523113731863&amp;text=Hola%2C+vi+el+mensaje+de+Daniel+en+LinkedIn.+Quiero+sumar+closers+a+mi+equipo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" style="position: relative; max-width: min(220px, calc(100vw - 120px)); padding: 12px 14px; background: #FFFFFF; color: #0A0A0A; border-radius: 16px; font-size: 14px; font-weight: 600; line-height: 1.35; text-decoration: none; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14)">Haz click y un asesor te atenderá por WhatsApp</a>
-<div style="position: relative; width: 64px; height: 64px; flex-shrink: 0">
-<span class="wa-ring" aria-hidden="true" style="position: absolute; inset: 0; border-radius: 999px; background: #25D366"></span>
-<a class="wa-fab" href="https://api.whatsapp.com/send/?phone=523113731863&amp;text=Hola%2C+vi+el+mensaje+de+Daniel+en+LinkedIn.+Quiero+sumar+closers+a+mi+equipo.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp" style="position: relative; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 999px; background: #25D366; color: #FFFFFF; text-decoration: none; box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45), 0 4px 10px rgba(0, 0, 0, 0.18); transition: transform .15s ease, background .15s ease">
-<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6l-4.5.9z"></path><path d="M9.2 8.6c.2-.4.5-.5.8-.5h.5c.2 0 .4.1.5.4l.6 1.5c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.5 2 2.6 2.6l.6-.5c.2-.1.4-.2.6-.1l1.5.6c.3.1.4.3.4.5v.5c0 .3-.1.6-.5.8-.6.4-1.5.5-2.3.2-2.1-.8-3.9-2.6-4.7-4.7-.3-.8-.2-1.7.2-2.3z"></path></svg>
-</a>
-</div>
-</div>
+<a class="sticky-cta" href="#agendar">Agendar una llamada</a>
 
 </div>
 </body>
