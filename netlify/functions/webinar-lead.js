@@ -1,6 +1,6 @@
 const LAUNCH_DATE = new Date("2026-12-14T00:00:00-06:00");
 const PAGE_URL = "https://closwork.com/webinar/";
-const CLASS_URL = "https://closwork.com/webinar/clase/";
+const CLASS_URL = "https://closwork.com/workshop/clase/";
 const GOOGLE_CALENDAR_URL = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=Webinar%20gratuito%20Closwork&dates=20261214/20261215&ctz=America%2FMexico_City&details=El%2014%20de%20diciembre%20te%20mandamos%20el%20acceso%20por%20correo%20y%20WhatsApp.%0Ahttps%3A%2F%2Fcloswork.com%2Fwebinar%2F&location=https%3A%2F%2Fcloswork.com%2Fwebinar%2F";
 const OUTLOOK_CALENDAR_URL = "https://outlook.office.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&rru=addevent&startdt=2026-12-14&enddt=2026-12-15&allday=true&subject=Webinar%20gratuito%20Closwork&location=https%3A%2F%2Fcloswork.com%2Fwebinar%2F&body=El%2014%20de%20diciembre%20te%20mandamos%20el%20acceso%20por%20correo%20y%20WhatsApp.%0Ahttps%3A%2F%2Fcloswork.com%2Fwebinar%2F";
 const ICS_URL = "https://closwork.com/webinar/webinar.ics";

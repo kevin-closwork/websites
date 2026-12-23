@@ -1,11 +1,100 @@
-<!doctype html>
+/* Las dos pantallas de /workshop/clase/. Viven dentro de la función para que nadie
+   pueda abrirlas con el link directo. Edita aquí los textos. */
+const PUERTA = String.raw`<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Entra a tu workshop | Closwork</title>
+<link rel="icon" type="image/svg+xml" href="/webinar/favicon.svg">
+<style>
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Light.otf) format('opentype');font-weight:300;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Regular.otf) format('opentype');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Medium.otf) format('opentype');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Bold.otf) format('opentype');font-weight:700;font-style:normal;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#F6F4F1;color:#111;font-family:'Neue Montreal','Helvetica Neue',Arial,sans-serif;font-size:18px;line-height:1.5;font-weight:400}
+a{color:inherit}
+input::placeholder,textarea::placeholder{color:#8A8A8A}
+[hidden]{display:none!important}
+.screen{background:#0B0B0B;color:#fff;padding:32px 0 72px}
+.wrap{max-width:920px;margin:0 auto;padding:0 24px}
+.kicker{display:inline-flex;align-items:center;margin:40px 0 0;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 14px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#F2F2F2}
+h1{margin:22px 0 0;max-width:16ch;font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.045em;font-weight:300}
+h1 b{font-weight:500}
+.lead{margin:22px 0 0;max-width:620px;font-size:20px;line-height:1.45;font-weight:400;color:#F3F3F3}
+.video{margin-top:40px;border-radius:24px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 40px 90px rgba(0,0,0,.45);outline:1px solid rgba(255,255,255,.14)}
+.video iframe{width:100%;height:100%;border:none;display:block}
+.rest{padding:56px 0 88px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.card{background:#fff;border:1px solid #E7E3DC;border-radius:28px;padding:32px 32px 30px;display:flex;flex-direction:column;gap:12px;box-shadow:0 18px 50px rgba(20,16,12,.05)}
+.eyebrow{margin:0;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#8A8178}
+.card h2{margin:0;font-size:30px;line-height:1.12;letter-spacing:-.035em;font-weight:500}
+.card p{margin:0;font-size:17px;font-weight:300;color:#3A3A3A}
+.btn{position:relative;overflow:hidden;z-index:0;cursor:pointer;text-decoration:none;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;font-family:inherit;transition:color .45s ease-in-out;border-radius:999px}
+.btn:after{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(100%);transition:transform .45s ease-in-out}
+.btn:hover:after,.btn:focus-visible:after{transform:translateY(0)}
+.btn-dark{background:#111;color:#fff;border:1.5px solid #111}
+.btn-dark:after{background:#fff}
+.btn-dark:hover,.btn-dark:focus-visible{color:#111}
+.btn-dark:disabled{opacity:.55;cursor:progress}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label,.stages legend{font-size:13px;font-weight:500;letter-spacing:.02em}
+.field input,.field textarea{font:inherit;font-size:16px;border:1px solid #D9D4CC;background:#FBFBF9;color:#111;width:100%}
+.field input{height:52px;padding:0 20px;border-radius:999px}
+.field textarea{min-height:140px;padding:16px 20px;border-radius:20px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:#111;background:#fff}
+.stages{border:0;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.stages label{display:flex;align-items:center;gap:12px;border:1px solid #D9D4CC;border-radius:999px;padding:14px 18px;cursor:pointer;font-size:16px;font-weight:400;background:#FBFBF9}
+.stages label:has(input:checked){border-color:#111;background:#fff}
+.stages input{accent-color:#111;width:18px;height:18px;margin:0}
+.contact{display:flex;flex-wrap:wrap;gap:10px}
+.contact a{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border:1px solid #111;border-radius:999px;text-decoration:none;font-size:16px;font-weight:500}
+.contact a:hover{background:#111;color:#fff}
+.ig{gap:10px;min-height:58px;padding:5px 18px 5px 5px;background:#111;color:#fff;border-color:#111}
+.ig:hover{background:#2A2A2A;color:#fff}
+.ig-photo{width:46px;height:46px;border-radius:999px;padding:2px;background:linear-gradient(135deg,#f9ce34,#ee2a7b 55%,#6228d7);flex:none}
+.ig-photo img{width:100%;height:100%;border-radius:999px;object-fit:cover;object-position:center 15%;display:block;border:2px solid #fff}
+.error{font-size:14px;color:#9B1C1C;text-align:center;margin:0}
+@media (max-width:700px){
+  .screen{padding:24px 0 48px}
+  .wrap{padding:0 18px}
+  h1{max-width:none}
+  .card{padding:24px 20px}
+  .card h2{font-size:26px}
+  .rest{padding:28px 0 64px}
+}
+.puerta{min-height:100vh;padding:24px 0 72px;background:#0B0B0B;color:#fff}
+.puerta .wrap{max-width:560px}
+.puerta .card{margin-top:32px;color:#111}
+.puerta .aviso{padding:14px 18px;border-radius:16px;background:#FBE9E9;color:#8A1515;font-size:16px;font-weight:400}
+.puerta .otra{margin:26px 0 0;font-size:17px;color:#F3F3F3}
+</style>
+</head>
+<body>
+<main class="puerta"><div class="wrap">
+<a href="https://closwork.com/"><img src="/webinar/assets/logo-white.svg" alt="Closwork" style="height:30px;width:auto;display:block"></a>
+<h1 style="font-size:clamp(38px,8vw,56px)">Entra a tu <b>workshop</b></h1>
+<form class="card" method="post" action="/workshop/clase/">
+__AVISO__
+<div class="field"><label for="correo">Correo con el que pagaste</label><input id="correo" name="correo" type="email" autocomplete="email" required placeholder="tu@correo.com"></div>
+<button class="btn btn-dark" type="submit" style="height:56px;font-size:17px;font-weight:500">Ver la clase</button>
+</form>
+<p class="otra">¿Todavía no lo tienes? <a href="/workshop/"><b>Mira qué incluye</b></a>.</p>
+</div></main>
+</body>
+</html>
+`;
+
+const CLASE = String.raw`<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bienvenido | Workshop Closwork</title>
 <meta name="description" content="Bienvenido. Hoy vas a ver algo de mucho valor: el workshop de Closwork para integrar closers.">
-<link rel="canonical" href="https://closwork.com/webinar/clase/">
+<meta name="robots" content="noindex">
 <link rel="icon" type="image/svg+xml" href="/webinar/favicon.svg">
 <style>
 @font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Light.otf) format('opentype');font-weight:300;font-style:normal;font-display:swap}
@@ -74,7 +163,7 @@ h1 b{font-weight:500}
 <h1 id="titulo">Bienvenido. <b>Hoy vas a ver algo de mucho valor.</b></h1>
 <p class="lead">Haz clic en play para iniciar el workshop. Ten a la mano lápiz y papel.</p>
 <div class="video">
-<iframe src="https://player.mux.com/dV2D54KJeG01SBck5Zrjj4esQ4NJ1SzqF01zoeCjHJqCw" title="Workshop Closwork" style="width: 100%; border: none; aspect-ratio: 16/9;" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
+<iframe src="__VIDEO__" title="Workshop Closwork" style="width: 100%; border: none; aspect-ratio: 16/9;" allow="accelerometer; gyroscope; autoplay; encrypted-media; picture-in-picture;" allowfullscreen></iframe>
 </div>
 </div>
 </header>
@@ -89,10 +178,17 @@ h1 b{font-weight:500}
 </section>
 
 <section class="card">
-<p class="eyebrow">Para verlo por dentro</p>
-<h2>Prueba Closwork</h2>
-<p>Entra a la app de prueba y mira cómo se trabaja dentro de Closwork.</p>
-<a class="btn btn-dark" href="https://app.closwork.com" target="_blank" rel="noopener" style="align-self:flex-start;height:52px;padding:0 24px;font-weight:500;font-size:16px;margin-top:6px">Abrir app.closwork.com</a>
+<p class="eyebrow">Tu bonus</p>
+<h2>Base de closers en Closwork app</h2>
+<p>Si sacaste 3 o 4 “sí” en el ejercicio 3, ya puedes buscar a quien cierre contigo. Regístrate como empresa con el correo de tu compra. Tienes 30 días de acceso.</p>
+<a class="btn btn-dark" href="https://app.closwork.com/register/role" target="_blank" rel="noopener" style="align-self:flex-start;height:52px;padding:0 24px;font-weight:500;font-size:16px;margin-top:6px">Entrar a la base de closers</a>
+</section>
+
+<section class="card">
+<p class="eyebrow">Si no tienes tiempo de buscar</p>
+<h2>Concierge lo hace por ti</h2>
+<p>Closwork busca a tu closer, lo coloca y supervisa sus llamadas.</p>
+<a class="btn btn-dark" href="/workshop/diagnostico.html?utm_source=clase&utm_medium=web&utm_campaign=concierge" target="_blank" rel="noopener" style="align-self:flex-start;height:52px;padding:0 24px;font-weight:500;font-size:16px;margin-top:6px">Ver cómo funciona</a>
 </section>
 
 <section class="card">
@@ -193,5 +289,24 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 });
 </script>
+__PIXEL__
 </body>
 </html>
+`;
+
+const PIXEL = String.raw`<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','__ID__');fbq('track','PageView');
+// La compra se cuenta una sola vez, al volver de Stripe
+if(new URLSearchParams(location.search).get('compra')==='1'){
+  var hecho=null;try{hecho=localStorage.getItem('cw_compra')}catch(e){}
+  if(hecho!=='__PAGO__'){
+    fbq('track','Purchase',{content_name:'Workshop de cierre',value:399,currency:'MXN'},{eventID:'__PAGO__'});
+    try{localStorage.setItem('cw_compra','__PAGO__')}catch(e){}
+  }
+}
+</script>`;
+
+const pon = (t, k, v) => t.split(k).join(v);
+export const puerta = aviso => pon(PUERTA, '__AVISO__', aviso ? '<p class="aviso" role="alert">' + aviso + '</p>' : '');
+export const clase = ({ video, pixel, pago }) => pon(pon(CLASE, '__VIDEO__', video.replace(/&/g, '&amp;')), '__PIXEL__', pixel ? pon(pon(PIXEL, '__ID__', pixel), '__PAGO__', pago) : '');

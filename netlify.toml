@@ -10,6 +10,23 @@
   directory = "netlify/functions"
 
 [[redirects]]
+  from = "/workshop"
+  to = "/workshop/"
+  status = 301
+
+[[redirects]]
+  from = "/webinar"
+  to = "/workshop/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/webinar/"
+  to = "/workshop/"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/masterclass"
   to = "/webinar/"
   status = 301
@@ -20,19 +37,27 @@
   status = 301
 
 [[redirects]]
-  from = "/webinar"
-  to = "/webinar/"
-  status = 301
-
-[[redirects]]
   from = "/cursosgratis"
   to = "/cursosgratis/"
   status = 301
 
 [[redirects]]
   from = "/webinar/clase"
-  to = "/webinar/clase/"
+  to = "/workshop/clase/"
   status = 301
+  force = true
+
+[[redirects]]
+  from = "/webinar/clase/"
+  to = "/workshop/clase/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/webinar/clase/index.html"
+  to = "/workshop/clase/"
+  status = 301
+  force = true
 
 [[redirects]]
   from = "/api/webinar-lead"

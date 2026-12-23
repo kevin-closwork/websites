@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnóstico Concierge | Closwork</title>
+<meta name="claude:search" content="Página para agendar una llamada de diagnóstico de 20 minutos sobre un servicio que coloca y supervisa closers. Compara buscar closer solo con contratar el servicio e incluye un filtro de cuatro preguntas de sí o no. Colores negro, azul y blanco.">
+<meta name="description" content="Buscar, entrenar y supervisar a un closer también es un trabajo. En 20 minutos vemos si Concierge puede hacerlo contigo.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="nav"><div class="w"><img src="assets/logo-white.svg" alt="Closwork"><a class="btn claro" href="#filtro">Agendar</a></div></header>
+<main>
+
+<!-- 1. PRIMERA PANTALLA -->
+<style>
+.d1 .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(40px,5vw,80px);align-items:center;padding-block:clamp(32px,5vw,80px) clamp(56px,7vw,104px)}
+.d1 .sub{margin-top:20px;font-size:clamp(18px,1.7vw,22px);line-height:1.4;max-width:32em;color:#E4E4E4}
+.d1 .btn{margin-top:28px}
+.ciclo{display:grid;gap:10px}
+.ciclo li{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:8px 10px 8px 28px;border-radius:var(--r);background:#fff;color:var(--negro);font-weight:700;font-size:clamp(18px,1.8vw,22px);letter-spacing:-.02em}
+.ciclo span{display:grid;place-items:center;min-width:72px;height:46px;border-radius:var(--r);background:var(--azul);color:#fff}
+.ciclo li:last-child{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+@media(max-width:860px){.d1 .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="d1 negro"><div class="w">
+<div>
+<h1>Buscar closer por tu cuenta también es un trabajo.</h1>
+<p class="sub">En una llamada de 20 minutos vemos si tu negocio está listo para que Closwork te coloque un closer y supervise sus llamadas.</p>
+<a class="btn az" href="#filtro">Ver si me conviene</a>
+</div>
+<ul class="ciclo" aria-label="Lo que haces cuando buscas closer solo">
+<li>Publicar la vacante<span>Tú</span></li>
+<li>Entrevistar<span>Tú</span></li>
+<li>Entrenar<span>Tú</span></li>
+<li>Supervisar llamadas<span>Tú</span></li>
+<li>Si se va, vuelves a empezar</li>
+</ul>
+</div></section>
+
+<!-- 2. COMPARACIÓN -->
+<style>
+.cmp{width:100%;border-collapse:collapse;margin-top:40px;table-layout:fixed;font-size:clamp(16px,1.6vw,20px);line-height:1.3}
+.cmp th,.cmp td{text-align:left;vertical-align:top;padding:18px 14px 18px 0;border-top:1.5px solid var(--negro)}
+.cmp thead th{border:0;font-size:clamp(17px,1.9vw,24px);letter-spacing:-.03em;padding-bottom:16px}
+.cmp tbody th{font-weight:500}
+.cmp td:last-child,.cmp th:last-child{background:var(--azul);color:#fff;padding-inline:16px;border-color:#fff}
+.cmp td:last-child{font-weight:700}
+@media(max-width:600px){.cmp th,.cmp td{padding-block:14px;padding-right:10px}.cmp td:last-child,.cmp th:last-child{padding-inline:12px}}
+</style>
+<section class="banda blanco"><div class="w">
+<h2>Quién hace cada cosa</h2>
+<table class="cmp">
+<thead><tr><th scope="col"><span class="suave" style="font-weight:500">Tarea</span></th><th scope="col">Por tu cuenta</th><th scope="col">Concierge</th></tr></thead>
+<tbody>
+<tr><th scope="row">Definir el perfil</th><td>Tú</td><td>Lo vemos en el diagnóstico</td></tr>
+<tr><th scope="row">Encontrar al closer</th><td>Tú publicas y filtras</td><td>Closwork coloca un closer certificado</td></tr>
+<tr><th scope="row">Supervisar llamadas</th><td>Tú</td><td>Closwork</td></tr>
+<tr><th scope="row">Si no funciona</th><td>Vuelves a buscar</td><td>Closwork lo reemplaza</td></tr>
+<tr><th scope="row">Con quién hablas</th><td>Con cada candidato</td><td>Un solo contacto</td></tr>
+</tbody></table>
+</div></section>
+
+<!-- 3. FILTRO -->
+<style>
+.fil .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fil .intro p{margin-top:18px}
+.fil fieldset{margin:0;padding:18px 0;border:0;border-top:1.5px solid var(--negro);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 20px;align-items:center}
+.fil legend{float:left;padding:0;font-weight:500;font-size:clamp(18px,1.7vw,21px);line-height:1.3}
+.sn{display:flex;gap:8px}
+.sn label{position:relative;display:grid;place-items:center;width:68px;height:48px;border:1.5px solid var(--negro);border-radius:var(--r);font-weight:700;cursor:pointer}
+.sn input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sn label:has(:checked){background:var(--negro);color:#fff}
+.sn label:has(:focus-visible){outline:3px solid var(--azul);outline-offset:3px}
+.res{margin-top:12px;padding:clamp(24px,3vw,36px);border-radius:36px;background:var(--azul);color:#fff}
+.res p{margin-top:10px}
+.res .btn{margin-top:22px}
+.res a.otro{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-weight:700;text-underline-offset:4px}
+@media(max-width:860px){.fil .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="fil banda" id="filtro"><div class="w">
+<div class="intro"><h2>Cuatro preguntas antes de agendar</h2>
+<p>Son las mismas del cuaderno del workshop. Si todavía no es momento, te lo decimos aquí y te ahorras la llamada.</p></div>
+<form id="f" onsubmit="return false">
+<div id="preguntas"></div>
+<div class="res" id="res" aria-live="polite"><h3 id="res-t">Contesta las cuatro</h3><p id="res-p">Con tus respuestas te decimos qué sigue.</p>
+<a class="btn claro" id="res-b" href="#" hidden>Agendar mis 20 minutos</a>
+<div><a class="otro" id="res-o" href="#" hidden>Quiero la llamada de todos modos</a></div></div>
+</form>
+</div></section>
+
+<!-- 4. PRECIO Y LLAMADA -->
+<style>
+.d4 .w{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,6vw,96px)}
+.d4 .m{font-weight:700;font-size:clamp(60px,7.4vw,104px);line-height:.95;letter-spacing:-.06em}
+.d4 p{margin-top:16px;max-width:30em;color:#E4E4E4}
+.d4 li{padding-block:18px;border-top:1.5px solid #5A5A5A;line-height:1.4}
+.d4 ul{margin-top:26px}
+@media(max-width:760px){.d4 .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="d4 banda negro"><div class="w">
+<div><div class="m">$249 USD</div><p><b>al mes, más IVA.</b> Closwork no cobra comisión sobre tus ventas. La comisión de tu closer la acuerdas y la pagas directo con él.</p></div>
+<div><h2>En los 20 minutos</h2><ul>
+<li>Revisamos tus números: leads, llamadas y cierres.</li>
+<li>Vemos qué perfil de closer necesita tu producto.</li>
+<li>Te decimos si Concierge te conviene. Si no, qué arreglar primero.</li></ul></div>
+</div></section>
+</main>
+<footer class="pie"><div class="w">
+<img src="assets/logo-white.svg" alt="Closwork">
+<nav aria-label="Legal"><a href="https://closwork.com/terminos-y-condiciones">Términos y condiciones</a><a href="https://closwork.com/aviso-de-privacidad">Aviso de privacidad</a><a href="https://closwork.com/contacto">Contacto</a></nav>
+<p class="chico">© 2026 Closwork. Closwork no es parte de Meta y Meta no respalda este sitio.</p>
+</div></footer>
+<script src="config.js"></script>
+<script src="comun.js"></script>
+<script>
+{
+  const C = window.CW, X = window.CWX, $ = id => document.getElementById(id);
+  const P = [
+    ['¿Te llegan leads nuevos cada semana?', 'consigue un flujo de leads constante'],
+    ['¿Tu oferta ya se vendió varias veces?', 'vende tu oferta tú mismo varias veces'],
+    ['¿Tu ticket deja margen para una comisión?', 'revisa tu precio para que alcance para una comisión'],
+    ['¿Tu proceso de venta está por escrito?', 'escribe tu proceso de venta, paso a paso']
+  ];
+  X.evento('ViewContent', { content_name: 'Diagnóstico Concierge' });
+  $('preguntas').innerHTML = P.map(([q], i) => `<fieldset><legend>${q}</legend><div class="sn"><label>Sí<input type="radio" name="p${i}" value="1"></label><label>No<input type="radio" name="p${i}" value="0"></label></div></fieldset>`).join('');
+
+  const agenda = si => {
+    // Sin agenda ni WhatsApp en config.js, el botón abre un correo
+    const msj = 'Hola, quiero el diagnóstico de Concierge. Contesté que sí a ' + si + ' de 4 preguntas.', web = C.agenda || X.wa(msj);
+    [$('res-b'), $('res-o')].forEach(a => {
+      a.href = web || 'mailto:' + C.correo + '?subject=' + encodeURIComponent('Diagnóstico Concierge') + '&body=' + encodeURIComponent(msj);
+      if (web) { a.target = '_blank'; a.rel = 'noopener'; }
+    });
+  };
+  [$('res-b'), $('res-o')].forEach(a => a.addEventListener('click', () => {
+    X.evento('Contact', { content_name: 'Diagnóstico Concierge' });
+  }));
+  $('f').addEventListener('change', () => {
+    const r = P.map((_, i) => document.querySelector(`[name=p${i}]:checked`)?.value), faltan = r.filter(v => v == null).length;
+    if (faltan) { $('res-t').textContent = faltan === 1 ? 'Te falta una' : 'Te faltan ' + faltan; return; }
+    const si = r.filter(v => v === '1').length, listo = si >= 3, no = P.filter((_, i) => r[i] === '0').map(p => p[1]);
+    $('res-t').textContent = listo ? 'Sí vale la pena la llamada' : 'Todavía no te conviene pagar Concierge';
+    $('res-p').textContent = (listo ? si + ' de 4. ' + (no.length ? 'Antes de sumar a alguien, ' + no[0] + '. Lo vemos en la llamada.' : 'Tienes lo necesario para sumar un closer.') : 'Primero ' + no.slice(0, -1).join(', ') + (no.length > 1 ? ' y ' : '') + no.at(-1) + '.');
+    $('res-b').hidden = !listo; $('res-o').hidden = listo; agenda(si);
+  });
+}
+</script>
+</body>
+</html>

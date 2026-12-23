@@ -1,0 +1,70 @@
+/* Marca: negro, blanco, gris #ECECEC y el azul #2F5BFF de los anuncios */
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Regular.otf) format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Medium.otf) format('opentype');font-weight:500;font-display:swap}
+@font-face{font-family:'Neue Montreal';src:url(/webinar/fonts/NeueMontreal-Bold.otf) format('opentype');font-weight:700;font-display:swap}
+:root{color-scheme:light;--azul:#2F5BFF;--negro:#0B0B0B;--gris:#ECECEC;--medio:#4F4F4F;--r:999px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--gris);color:var(--negro);font:400 18px/1.5 'Neue Montreal','Inter Tight','Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:700;letter-spacing:-.04em;line-height:1.02;text-wrap:balance}
+h1{font-size:clamp(42px,6vw,80px)}
+h2{font-size:clamp(34px,4.6vw,60px)}
+h3{font-size:clamp(22px,2.2vw,28px);line-height:1.12;letter-spacing:-.03em}
+ul,ol{list-style:none}
+a{color:inherit}
+img{display:block;max-width:100%}
+[hidden]{display:none!important}
+.w{max-width:1200px;margin:0 auto;padding-inline:clamp(20px,4vw,40px)}
+.banda{padding-block:clamp(64px,8vw,112px)}
+.negro{background:var(--negro);color:#fff}
+.azul{background:var(--azul);color:#fff}
+.blanco{background:#fff}
+.chico{font-size:16px;line-height:1.45}
+.suave{color:var(--medio)}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.azul :focus-visible,.negro :focus-visible{outline-color:#fff}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:12px 34px;border:0;border-radius:var(--r);background:var(--negro);color:#fff;font-family:inherit;font-weight:700;font-size:19px;line-height:1.15;letter-spacing:-.02em;text-align:center;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:#fff;color:var(--negro)}
+.claro{background:#fff;color:var(--negro)}
+.claro:hover{background:var(--negro);color:#fff}
+.az{background:var(--azul)}
+.az:hover{background:var(--negro);color:#fff}
+.pasos .btn:hover,.blanco .btn:not(.az):hover{background:var(--azul);color:#fff}
+
+/* Barra de arriba */
+.nav{background:var(--negro);color:#fff}.nav.azul{background:var(--azul)}
+.nav .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.nav img{height:28px;width:auto}
+.nav .btn{min-height:44px;padding:8px 22px;font-size:16px;white-space:nowrap}
+
+/* Hoja del cuaderno */
+.hoja{background:#fff;color:var(--negro);padding:clamp(22px,3vw,36px)}
+.hoja p:first-child{font-size:16px;color:var(--medio)}
+.hoja h3{margin-top:2px}
+.num{width:100%;margin-top:18px;border-collapse:collapse;font-size:clamp(18px,1.9vw,23px);letter-spacing:-.02em}
+.num th{text-align:left;font-weight:500}
+.num td{text-align:right;font-weight:700;width:22%;font-variant-numeric:tabular-nums}
+.num th,.num td{padding:13px 0;border-top:1.5px solid var(--negro)}
+.num .fuga{background:var(--azul);color:#fff;box-shadow:-12px 0 0 var(--azul),12px 0 0 var(--azul)}
+.num .fuga th{font-weight:700}
+.num .fuga th,.num .fuga td{border-color:var(--azul);background:var(--azul);outline:1px solid var(--azul)}
+
+/* Pie */
+.pie{background:var(--negro);color:#C4C4C4;padding-block:56px 32px;font-size:16px}
+.pie .w{display:grid;gap:32px}
+.pie img{height:30px;width:auto}
+.pie nav{display:flex;flex-wrap:wrap;gap:10px 28px}
+.pie a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.pie a:hover{color:#fff;text-decoration:underline;text-underline-offset:4px}
+.acel{display:flex;flex-wrap:wrap;align-items:center;gap:18px 32px}
+.acel img{height:34px}
+
+/* Aviso de vista previa: solo sale si falta un dato en config.js */
+.aviso{position:fixed;inset:auto 16px 16px;z-index:60;max-width:520px;margin-inline:auto;padding:18px 20px;background:var(--negro);color:#fff;border:1.5px solid #fff;border-radius:22px;font-size:16px;line-height:1.4;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+.aviso button{background:none;border:0;color:#fff;font:inherit;font-weight:700;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+
+@media(max-width:700px){body{font-size:17px}.nav .w{min-height:62px}.nav img{height:24px}.btn{width:100%;padding-inline:20px;font-size:18px}.nav .btn{width:auto;padding-inline:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
