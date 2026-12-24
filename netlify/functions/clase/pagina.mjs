@@ -71,6 +71,13 @@ h1 b{font-weight:500}
 .puerta .aviso{padding:14px 18px;border-radius:16px;background:#FBE9E9;color:#8A1515;font-size:16px;font-weight:400}
 .puerta .otra{margin:26px 0 0;font-size:17px;color:#F3F3F3}
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zy9mb9d2yq");
+</script>
 </head>
 <body>
 <main class="puerta"><div class="wrap">
@@ -154,6 +161,13 @@ h1 b{font-weight:500}
   .rest{padding:28px 0 64px}
 }
 </style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zy9mb9d2yq");
+</script>
 </head>
 <body>
 <header class="screen">
