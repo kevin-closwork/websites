@@ -13,7 +13,7 @@
 
    Variables en Netlify (Project configuration > Environment variables):
      STRIPE_KEY            clave restringida rk_live_... (permisos en LEEME.md)
-     STRIPE_PAYMENT_LINK   plink_...  (el ID del link, no la URL)
+     STRIPE_PAYMENT_LINK_WORKSHOP   plink_...  (el ID del link, no la URL)
      CLASE_SECRETO         texto largo al azar, 32 caracteres o más
      MUX_PLAYBACK_ID       playback ID "signed" del video
      MUX_KEY_ID            signing key de Mux
@@ -41,7 +41,7 @@ async function stripe(ruta, cuerpo) {
 }
 const EXP = 'payment_intent.latest_charge';
 const cargoVigente = pago => { const c = pago?.latest_charge; return !!c && c.paid && !c.refunded && !c.disputed; };
-const sesionVale = s => s.payment_status === 'paid' && s.payment_link === env('STRIPE_PAYMENT_LINK') && cargoVigente(s.payment_intent);
+const sesionVale = s => s.payment_status === 'paid' && s.payment_link === env('STRIPE_PAYMENT_LINK_WORKSHOP') && cargoVigente(s.payment_intent);
 const navegadores = pago => (pago.metadata?.workshop_dispositivos || '').split(',').filter(Boolean);
 
 /* ---------- Cookie firmada ---------- */
@@ -83,14 +83,14 @@ export default async req => {
     const url = new URL(req.url);
 
     // Sin configurar no se abre a nadie
-    if (!env('STRIPE_KEY') || !env('STRIPE_PAYMENT_LINK') || env('CLASE_SECRETO').length < 32) throw new Error('Faltan variables de entorno');
+    if (!env('STRIPE_KEY') || !env('STRIPE_PAYMENT_LINK_WORKSHOP') || env('CLASE_SECRETO').length < 32) throw new Error('Faltan variables de entorno');
 
     // A. Escribió el correo de su compra
     if (req.method === 'POST') {
       const correo = String((await req.formData()).get('correo') || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return html(puerta('Revisa el correo. Parece incompleto.'), 400);
       for (const c of new Set([correo, correo.toLowerCase()])) {
-        const q = new URLSearchParams({ 'customer_details[email]': c, payment_link: env('STRIPE_PAYMENT_LINK'), status: 'complete', limit: '20', 'expand[]': 'data.' + EXP });
+        const q = new URLSearchParams({ 'customer_details[email]': c, payment_link: env('STRIPE_PAYMENT_LINK_WORKSHOP'), status: 'complete', limit: '20', 'expand[]': 'data.' + EXP });
         const buenas = (await stripe('checkout/sessions?' + q)).data.filter(sesionVale).map(s => s.payment_intent);
         if (buenas.length) return await autoriza(buenas.find(p => navegadores(p).length < MAX_NAVEGADORES) || buenas[0], false);
       }
