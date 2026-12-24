@@ -78,6 +78,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/workshop-sync"
+  to = "/.netlify/functions/workshop-sync"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
