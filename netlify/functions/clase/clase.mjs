@@ -67,9 +67,13 @@ function leeCookie(req) {
   return a.length === b.length && timingSafeEqual(a, b) ? { pago: m[1], nav: m[2] } : null;
 }
 
-/* ---------- Video firmado de Mux: el enlace caduca en 6 horas ---------- */
-function videoUrl() {
-  const id = env('MUX_PLAYBACK_ID'), kid = env('MUX_KEY_ID');
+/* ---------- Video de Mux. Un playback ID público no acepta token: Mux responde 400.
+   El firmado sí lo exige, y ese enlace caduca en 6 horas. ---------- */
+async function videoUrl() {
+  const id = env('MUX_PLAYBACK_ID');
+  const publico = await fetch('https://stream.mux.com/' + id + '/metadata.json').then(r => r.ok).catch(() => false);
+  if (publico) return 'https://player.mux.com/' + id;
+  const kid = env('MUX_KEY_ID');
   const llave = createPrivateKey(Buffer.from(env('MUX_PRIVATE_KEY'), 'base64').toString('utf8'));
   const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
   const token = aud => {
@@ -81,7 +85,7 @@ function videoUrl() {
 
 /* ---------- Respuestas ---------- */
 const html = (cuerpo, status = 200) => new Response(cuerpo, { status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } });
-const muestraClase = pago => html(clase({ video: videoUrl(), pixel: env('META_PIXEL_ID').replace(/\D/g, ''), pago }));
+const muestraClase = async pago => html(clase({ video: await videoUrl(), pixel: env('META_PIXEL_ID').replace(/\D/g, ''), pago }));
 
 async function autoriza(pago, compra) {
   const lista = navegadores(pago);
@@ -120,8 +124,8 @@ export default async req => {
     if (ck) {
       let pago;
       try { pago = await stripe('payment_intents/' + ck.pago + '?expand[]=latest_charge'); }
-      catch (e) { console.error(e); return muestraClase(ck.pago); }   // si Stripe falla, no dejamos fuera a quien ya pagó
-      if (cargoVigente(pago) && navegadores(pago).includes(ck.nav)) return muestraClase(ck.pago);
+      catch (e) { console.error(e); return await muestraClase(ck.pago); }   // si Stripe falla, no dejamos fuera a quien ya pagó
+      if (cargoVigente(pago) && navegadores(pago).includes(ck.nav)) return await muestraClase(ck.pago);
     }
 
     // C. Viene de pagar
