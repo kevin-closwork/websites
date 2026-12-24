@@ -20,7 +20,7 @@ window.CW = {
   correo: 'kevin@closwork.com',
 
   // Medición
-  pixel: '',                 // ID del píxel de Meta
+  pixel: '1707107500913503', // ID del píxel de Meta
 
   // Guarda nombre, correo y WhatsApp antes de mandar a Stripe.
   // Tu sitio ya usa /api/webinar-lead: antes de ponerlo aquí revisa que
