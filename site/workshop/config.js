@@ -13,7 +13,7 @@ window.CW = {
   diasApp: 30,               // días de acceso a la base de closers (bonus)
 
   // Links (vacío = la página avisa que falta, no se rompe)
-  stripe: 'https://buy.stripe.com/test_eVq5kFdb33LkdaGgKubV603',   // prueba, se usa como el link real
+  stripe: 'https://buy.stripe.com/bJe14mdnr7XUc0H5MX6Na16',   // $399 MXN
   whatsapp: '',              // solo números con lada: 5213300000000
   grupo: '',                 // https://chat.whatsapp.com/...
   agenda: '',                // Calendly, Cal.com, etc. para el diagnóstico
