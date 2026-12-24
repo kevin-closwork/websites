@@ -33,7 +33,7 @@ window.CW = {
   // Apaga lo que no vayas a cumplir desde el primer día: false lo quita
   // de todas las páginas
   muestra: {
-    garantia: true,          // 7 días de reembolso
+    garantia: false,         // sin reembolso: producto digital con acceso inmediato
     clinica: false,          // clínica en vivo cada dos semanas
     closeboard: true,        // bonus: base de closers en Closwork app
     factura: false,          // pregunta frecuente sobre factura
