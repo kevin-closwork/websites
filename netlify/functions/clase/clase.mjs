@@ -22,6 +22,7 @@
    ===================================================================== */
 import { createHmac, createPrivateKey, randomBytes, sign, timingSafeEqual } from 'node:crypto';
 import { puerta, clase } from './pagina.mjs';
+import { mandaConfirmacion } from './correo.mjs';
 
 const MAX_NAVEGADORES = 4;          // celular dentro de Instagram, celular normal, computadora y uno extra
 const MINUTOS_LINK_DE_PAGO = 60;    // después de esto, el link con session_id ya no abre
@@ -43,6 +44,18 @@ const EXP = 'payment_intent.latest_charge';
 const cargoVigente = pago => { const c = pago?.latest_charge; return !!c && c.paid && !c.refunded && !c.disputed; };
 const sesionVale = s => s.payment_status === 'paid' && s.payment_link === env('STRIPE_PAYMENT_LINK_WORKSHOP') && cargoVigente(s.payment_intent);
 const navegadores = pago => (pago.metadata?.workshop_dispositivos || '').split(',').filter(Boolean);
+const correoSesion = s => String(s?.customer_details?.email || s?.customer_email || '').trim();
+const nombreSesion = s => String(s?.customer_details?.name || '').trim();
+
+async function confirmaCompra(pago, correo, nombre) {
+  if (!correo || (pago.metadata?.workshop_correo || '') === 'enviado') return;
+  try {
+    if (await mandaConfirmacion(correo, nombre)) {
+      await stripe('payment_intents/' + pago.id, { 'metadata[workshop_correo]': 'enviado' });
+      pago.metadata = { ...(pago.metadata || {}), workshop_correo: 'enviado' };
+    }
+  } catch (e) { console.error(e); }
+}
 
 /* ---------- Cookie firmada ---------- */
 const firma = t => createHmac('sha256', env('CLASE_SECRETO')).update(t).digest('base64url');
@@ -91,8 +104,13 @@ export default async req => {
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return html(puerta('Revisa el correo. Parece incompleto.'), 400);
       for (const c of new Set([correo, correo.toLowerCase()])) {
         const q = new URLSearchParams({ 'customer_details[email]': c, payment_link: env('STRIPE_PAYMENT_LINK_WORKSHOP'), status: 'complete', limit: '20', 'expand[]': 'data.' + EXP });
-        const buenas = (await stripe('checkout/sessions?' + q)).data.filter(sesionVale).map(s => s.payment_intent);
-        if (buenas.length) return await autoriza(buenas.find(p => navegadores(p).length < MAX_NAVEGADORES) || buenas[0], false);
+        const sesiones = (await stripe('checkout/sessions?' + q)).data.filter(sesionVale);
+        const buenas = sesiones.map(s => s.payment_intent);
+        if (buenas.length) {
+          const sesion = sesiones.find(s => navegadores(s.payment_intent).length < MAX_NAVEGADORES) || sesiones[0];
+          await confirmaCompra(sesion.payment_intent, correoSesion(sesion) || correo, nombreSesion(sesion));
+          return await autoriza(sesion.payment_intent, false);
+        }
       }
       return html(puerta('No encontramos una compra activa con ese correo. Usa el mismo que pusiste al pagar.'), 403);
     }
@@ -112,7 +130,10 @@ export default async req => {
       const s = await stripe('checkout/sessions/' + sid + '?expand[]=' + EXP).catch(e => { if (e.status === 404) return null; throw e; });
       if (s && sesionVale(s)) {
         const minutos = (Date.now() / 1000 - s.payment_intent.latest_charge.created) / 60;
-        if (minutos <= MINUTOS_LINK_DE_PAGO) return await autoriza(s.payment_intent, true);
+        if (minutos <= MINUTOS_LINK_DE_PAGO) {
+          await confirmaCompra(s.payment_intent, correoSesion(s), nombreSesion(s));
+          return await autoriza(s.payment_intent, true);
+        }
         return html(puerta('Este enlace ya se venció. Entra con el correo de tu compra.'), 403);
       }
     }

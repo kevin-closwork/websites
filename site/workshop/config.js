@@ -13,7 +13,7 @@ window.CW = {
   diasApp: 30,               // días de acceso a la base de closers (bonus)
 
   // Links (vacío = la página avisa que falta, no se rompe)
-  stripe: 'https://buy.stripe.com/bJe14mdnr7XUc0H5MX6Na16',   // $399 MXN
+  stripe: 'https://buy.stripe.com/test_eVq5kFdb33LkdaGgKubV603',   // prueba, se usa como el link real
   whatsapp: '',              // solo números con lada: 5213300000000
   grupo: '',                 // https://chat.whatsapp.com/...
   agenda: '',                // Calendly, Cal.com, etc. para el diagnóstico
@@ -23,9 +23,9 @@ window.CW = {
   pixel: '1707107500913503', // ID del píxel de Meta
 
   // Guarda nombre, correo y WhatsApp antes de mandar a Stripe.
-  // Tu sitio ya usa /api/webinar-lead: antes de ponerlo aquí revisa que
-  // no mande el acceso gratis a quien todavía no paga.
-  leads: '',
+  // /api/workshop-lead solo avisa el registro. El acceso se manda
+  // cuando Stripe confirma el pago.
+  leads: '/api/workshop-lead',
 
   // Clínica en vivo. Vacío = "te avisamos la fecha por WhatsApp"
   clinicaFecha: '',          // 'jueves 14 de enero, 6:00 p. m.'

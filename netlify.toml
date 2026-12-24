@@ -72,6 +72,12 @@
   force = true
 
 [[redirects]]
+  from = "/api/workshop-lead"
+  to = "/.netlify/functions/workshop-lead"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

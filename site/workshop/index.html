@@ -313,7 +313,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <details data-si="garantia"><summary>¿Y si no me sirve?</summary><p>Escribe a <span data-correo>kevin@closwork.com</span> dentro de los 7 días después de tu compra, con el correo que usaste para pagar, y te devolvemos tu dinero.</p></details>
 <details><summary>No tengo tiempo. ¿Cuánto me va a quitar?</summary><p>45 minutos para la clase con los ejercicios. Es grabada, así que la ves cuando quieras y la puedes partir en dos.</p></details>
 <details><summary>¿Me sirve si vendo yo solo?</summary><p>Sí. Los ejercicios 1 y 2 y la auditoría son para tus propias llamadas. La entrevista y el roleplay los usas cuando quieras sumar a alguien.</p></details>
-<details><summary>¿Cómo recibo el acceso?</summary><p>En cuanto pagas llegas a una página con la clase y el cuaderno. Para volver otro día, entras con el correo de tu compra. Se quedan contigo, en hasta 4 navegadores tuyos, y no hay cobros automáticos. <span data-si="clinica">Las clínicas en vivo duran 30 días.</span> <span data-si="closeboard">El acceso a la base de closers dura <span data-dias>30</span> días.</span></p></details>
+<details><summary>¿Cómo recibo el acceso?</summary><p>En cuanto pagas llegas a una página con la clase y el cuaderno. La confirmación también te llega al correo de tu registro. Para volver otro día, entras con ese mismo correo. Se quedan contigo, en hasta 4 navegadores tuyos, y no hay cobros automáticos. <span data-si="clinica">Las clínicas en vivo duran 30 días.</span> <span data-si="closeboard">El acceso a la base de closers dura <span data-dias>30</span> días.</span></p></details>
 <details><summary>¿Me van a dar un closer?</summary><p>No. Te damos el material para evaluarlo<span data-si="closeboard"> y <span data-dias>30</span> días en la base de closers para que busques uno</span>. Que Closwork lo coloque y supervise sus llamadas es Concierge, un servicio aparte de $249 USD al mes más IVA.</p></details>
 <details><summary>¿Es la misma clase que estaba gratis?</summary><p>Sí, con su cuaderno. Si ya la viste, no la vuelvas a pagar: escríbenos a <span data-correo>kevin@closwork.com</span> y cuéntanos cuál es tu fuga.</p></details>
 <details data-si="clinica"><summary>¿Cuándo son las clínicas?</summary><p>Cada dos semanas durante tus primeros 30 días. <span id="fecha">Te avisamos la fecha por WhatsApp después de tu compra.</span></p></details>
@@ -420,6 +420,8 @@ dialog .cerrar{background:none;border:0;font-family:inherit;font-size:16px;font-
     Object.entries(X.utm).forEach(([k, v]) => u.searchParams.set(k, v));
     // Identifica en Stripe qué anuncio trajo la compra
     u.searchParams.set('client_reference_id', ((X.utm.utm_content || 'directo') + '-' + Date.now().toString(36)).slice(0, 200));
+    const correo = $('d-correo').value.trim();
+    if (correo) u.searchParams.set('prefilled_email', correo);
     // Dentro de una vista previa incrustada, Stripe se abre en otra pestaña
     if (window.top !== window) return window.open(u.href, '_blank', 'noopener');
     setTimeout(() => { location.href = u.href; }, window.fbq ? 250 : 0);
