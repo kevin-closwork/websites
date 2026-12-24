@@ -106,15 +106,13 @@ export default async req => {
     if (req.method === 'POST') {
       const correo = String((await req.formData()).get('correo') || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return html(puerta('Revisa el correo. Parece incompleto.'), 400);
-      for (const c of new Set([correo, correo.toLowerCase()])) {
-        const q = new URLSearchParams({ 'customer_details[email]': c, payment_link: env('STRIPE_PAYMENT_LINK_WORKSHOP'), status: 'complete', limit: '20', 'expand[]': 'data.' + EXP });
-        const sesiones = (await stripe('checkout/sessions?' + q)).data.filter(sesionVale);
-        const buenas = sesiones.map(s => s.payment_intent);
-        if (buenas.length) {
-          const sesion = sesiones.find(s => navegadores(s.payment_intent).length < MAX_NAVEGADORES) || sesiones[0];
-          await confirmaCompra(sesion.payment_intent, correoSesion(sesion) || correo, nombreSesion(sesion));
-          return await autoriza(sesion.payment_intent, false);
-        }
+      const buscado = correo.toLowerCase();
+      const q = new URLSearchParams({ payment_link: env('STRIPE_PAYMENT_LINK_WORKSHOP'), status: 'complete', limit: '100', 'expand[]': 'data.' + EXP });
+      const sesiones = (await stripe('checkout/sessions?' + q)).data.filter(s => sesionVale(s) && correoSesion(s).toLowerCase() === buscado);
+      if (sesiones.length) {
+        const sesion = sesiones.find(s => navegadores(s.payment_intent).length < MAX_NAVEGADORES) || sesiones[0];
+        await confirmaCompra(sesion.payment_intent, correoSesion(sesion) || correo, nombreSesion(sesion));
+        return await autoriza(sesion.payment_intent, false);
       }
       return html(puerta('No encontramos una compra activa con ese correo. Usa el mismo que pusiste al pagar.'), 403);
     }
