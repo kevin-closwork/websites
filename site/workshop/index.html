@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Landing del workshop de Closwork</title>
-<meta name="claude:search" content="Página de venta de un workshop grabado de 45 minutos para dueños de negocio que tienen leads y no cierran. Carta de venta centrada: gancho, método de las 3 fugas, historia, caso, cuatro pasos, lo que se recibe, precio, garantía y preguntas. Colores azul, negro y blanco.">
-<meta name="description" content="Encuentra en 45 minutos cuál de las 3 fugas te está quitando ventas. Clase grabada, cuaderno, entrevista y roleplay.">
+<meta name="claude:search" content="Página de venta de un workshop grabado de 45 minutos para dueños de negocio que tienen leads y no cierran. Carta de venta centrada: gancho, método de las 3 fugas, historia, caso, cuatro pasos, lo que se recibe, caso DUO, precio y preguntas. Colores gris claro, amarillo, coral, lila y negro, con botones azules.">
+<meta name="description" content="Evalúa tu negocio en 45 minutos y llévate el mapa mínimo viable de tu sistema comercial. Clase grabada, cuaderno, entrevista y roleplay.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700&display=swap">
@@ -26,8 +26,10 @@ h2{font-size:clamp(33px,4.4vw,54px)}
 .nw{display:block;white-space:nowrap}
 .c p{text-wrap:pretty}
 /* Subrayado de la frase que importa */
-mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%);color:inherit}
-.azul mark,.negro mark{background:none;color:#fff;text-decoration:underline;text-decoration-color:#9DB1FF;text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
+/* Descanso visual: el azul queda solo para los botones */
+.sol{background:#FFE58A;color:var(--negro)}.gr{background:var(--gris);color:var(--negro)}
+mark{background:linear-gradient(transparent 62%,#FFD95A 62% 94%,transparent 94%);color:inherit}
+.negro mark{background:none;color:#fff;text-decoration:underline;text-decoration-color:#FFD95A;text-decoration-thickness:.12em;text-underline-offset:.14em;text-decoration-skip-ink:none}
 /* Botón de compra */
 .cta{width:min(100%,460px);margin-top:30px;min-height:84px;padding:14px 22px;border-radius:24px;flex-direction:column;gap:4px;font-size:clamp(21px,2vw,24px);box-shadow:0 6px 0 rgb(11 11 11/.22)}
 .cta:active{transform:translateY(3px);box-shadow:0 3px 0 rgb(11 11 11/.22)}
@@ -37,20 +39,19 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .trio{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin-top:20px;font-size:16px;font-weight:500}
 .trio li{display:flex;align-items:center;gap:7px}
 .trio li::before{content:"";width:7px;height:12px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(42deg) translate(-1px,-2px)}
+.fr{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px;text-align:left}
+.caras{display:flex;flex:none}.caras span{width:60px;height:60px;border-radius:50%;border:3px solid #fff;overflow:hidden;display:grid;place-items:center;background:#fff}.caras span+span{margin-left:-18px}
+.caras img{width:32px;height:auto;margin-right:12px}.caras svg{width:100%;height:100%}.caras .n{font-weight:700;font-size:23px;letter-spacing:-.04em}
+.c .fr p{margin:0;font-size:17px;line-height:1.25;max-width:15em}.fr b{display:block;font-size:24px;line-height:1.1;letter-spacing:-.035em}
+@media(max-width:700px){.fr{gap:12px}.caras span{width:50px;height:50px}.caras span+span{margin-left:-19px}.caras img{width:26px;margin-right:13px}.caras .n{font-size:20px}.c .fr p{font-size:16px}.fr b{font-size:21px}}
+.est{display:flex;gap:4px;margin-bottom:7px}.est[hidden]{display:none}.est svg{width:25px;height:25px}
 /* Laptop y hojas */
 .lap{position:relative;background:#0B0B0B;border-radius:16px 16px 0 0;padding:9px 9px 11px;box-shadow:0 0 0 1px rgb(255 255 255/.18)}
 .lap img{width:100%;height:auto;border-radius:7px}
 .lap::after{content:"";position:absolute;left:-6%;right:-6%;top:100%;height:12px;border-radius:0 0 14px 14px;background:#D3D3D3}
-.kit{position:relative;max-width:640px;margin:44px auto 0;padding:0 5% 15% 6%;text-align:left}
-.papel{position:absolute;left:0;bottom:0;width:46%;background:#fff;color:var(--negro);padding:4% 4.4%;transform:rotate(-5deg)}
-.papel b{display:block;font-size:clamp(14px,1.4vw,18px);line-height:1.12;letter-spacing:-.03em}
-.papel div{display:flex;justify-content:space-between;gap:8px;margin-top:6px;padding-top:6px;border-top:1.5px solid var(--negro);font-size:clamp(13px,1.2vw,16px);line-height:1.2;font-weight:500}
-.papel div:last-child{background:var(--azul);color:#fff;border-color:var(--azul);font-weight:700;box-shadow:-6px 0 0 var(--azul),6px 0 0 var(--azul);padding-block:6px}
-.cel{position:absolute;right:0;bottom:2%;width:36%;background:#0B0B0B;color:#fff;border-radius:24px;padding:16px 14px 18px;box-shadow:0 0 0 3px #fff;transform:rotate(3deg)}
-.cel b{display:block;font-size:clamp(13px,1.25vw,16px);line-height:1.15}
-.cel dl{margin-top:8px;display:grid;gap:7px;font-size:clamp(13px,1.1vw,14.5px);line-height:1.2}
-.cel dt{color:#B9B9B9}.cel dd{font-weight:700}
-@media(max-width:700px){.kit{padding:0 3% 40% 4%;margin-top:34px}.papel{width:50%;padding:14px}.cel{width:43%}.cta{min-height:78px}}
+.kit{display:block;width:min(1080px,calc(100vw - 40px));margin:36px 0 0 50%;transform:translateX(-50%)}
+.kit img{display:block;width:100%;height:auto}
+@media(max-width:700px){.kit{width:calc(100vw - 12px);margin-top:26px}.cta{min-height:78px}}
 </style>
 </head>
 <body>
@@ -61,23 +62,20 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .hero{overflow:hidden;padding-block:clamp(22px,3vw,40px) clamp(48px,6vw,84px)}
 .hero .c{max-width:900px}
 .yo{display:inline-flex;align-items:center;gap:12px;text-align:left;font-weight:700;font-size:17px;line-height:1.2}
-.yo img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px #fff}
+.yo img{width:52px;height:52px;border-radius:50%;box-shadow:0 0 0 3px #FFD95A}
 .yo small{display:block;font-size:16px;font-weight:400}
-.hero h1{margin-top:20px;font-size:clamp(38px,min(11.4vw,44px),44px);line-height:1}
+.hero h1{margin-inline:auto;max-width:12.5em;text-wrap:balance;margin-top:20px;font-size:clamp(38px,min(11.4vw,44px),44px);line-height:1}
 .hero .promesa{margin:18px auto 0;max-width:22em;font-weight:700;font-size:clamp(22px,2.5vw,32px);line-height:1.2;letter-spacing:-.03em;text-wrap:balance}
 @media(min-width:701px){.hero h1{font-size:clamp(56px,6.4vw,82px)}}
 </style>
-<section class="hero azul"><div class="c">
+<section class="hero gr"><div class="c">
 <div class="yo"><img src="assets/kevin-cara.webp" alt="" width="160" height="160"><span>Kevin De Alba<small>Fundador de Closwork</small></span></div>
-<h1 id="gancho">Te dicen <span class="nw">“lo voy a pensar”</span> y nunca vuelven</h1>
-<p class="promesa">Encuentra en 45 minutos <mark>cuál de las 3 fugas</mark> te está quitando ventas</p>
-<button class="btn claro cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
-<ul class="trio"><li>Acceso inmediato</li><li data-si="garantia">7 días de garantía</li><li data-si="closeboard">Bonus: base de closers</li></ul>
-<div class="kit" role="img" aria-label="La clase en una computadora, una hoja del cuaderno con la fuga marcada y el resultado de auditar una llamada">
-<div class="lap"><img src="assets/clase-portada.webp" alt="" width="1100" height="618" fetchpriority="high"></div>
-<div class="papel"><b>Tus números del último mes</b><div><span>Leads</span><span>60</span></div><div><span>Contactados</span><span>40</span></div><div><span>Llamadas</span><span>20</span></div><div><span>Cierres</span><span>4</span></div></div>
-<div class="cel"><b>Tu llamada, auditada</b><dl><div><dt>¿Pidió el pago?</dt><dd>No</dd></div><div><dt>Objeción principal</dt><dd>“Lo tengo que pensar”</dd></div><div><dt>Resultado</dt><dd>No cerró</dd></div></dl></div>
-</div>
+<h1 id="gancho">Arma el sistema con el que puedes triplicar tus ventas</h1>
+<p class="promesa">Evalúa tu negocio en 45 minutos y llévate <mark>tu mapa mínimo viable</mark> para vender sin depender solo de ti</p>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small>Workshop grabado de 45 minutos</small></button>
+<ul class="trio"><li>Acceso inmediato</li><li>A tu ritmo</li><li data-si="closeboard">Bonus: base de closers</li></ul>
+<div class="fr"><div class="caras" aria-hidden="true"><span style="background:#0B0B0B"><img src="assets/duo.svg" alt=""></span><span><svg viewBox="0 0 64 64" style="background:#FFD95A"><circle cx="32" cy="25" r="11" fill="#0B0B0B"/><path d="M11 60c0-13 9-21 21-21s21 8 21 21Z" fill="#0B0B0B"/></svg></span><span><svg viewBox="0 0 64 64" style="background:#D9D0FF"><circle cx="32" cy="25" r="11" fill="#0B0B0B"/><path d="M11 60c0-13 9-21 21-21s21 8 21 21Z" fill="#0B0B0B"/></svg></span><span class="n">30</span></div><p><span class="est" id="est" role="img" aria-label="DUO: 5 de 5 estrellas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.3 7.1L12 17.7l-6.3 3.5L7 14.1 1.8 9.2l7.1-.9Z" fill="#FFC21A" stroke="#FFC21A" stroke-width="1.6" stroke-linejoin="round"/></svg></span><b>El triple de ventas</b>DUO pasó de 6 vendedores a un equipo de 30</p></div>
+<picture class="kit"><source media="(max-width:700px)" srcset="assets/kit-celular.webp" width="1080" height="1290"><img src="assets/kit-escritorio.webp" alt="Lo que incluye el workshop: la clase con Kevin De Alba, el cuaderno con 4 ejercicios, la entrevista y el roleplay, el prompt para auditar llamadas y, de bonus, la base de closers" width="1600" height="888" fetchpriority="high"></picture>
 </div></section>
 <script>
 /* El gancho continúa la frase del anuncio que trajo a la persona (utm_content).
@@ -87,6 +85,8 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
     'a1-leads':    'No te faltan leads. Te falta saber dónde los pierdes',
     'a2-vendedor': 'Antes de contratar a otro vendedor, mira esto',
     'a3-cuello':   'Si tú no tomas la llamada, nadie cierra',
+    'img-pensar':  'Te dicen “lo voy a pensar” y nunca vuelven',
+    'carrusel-fugas': 'Tu venta tiene una fuga. Encuentra cuál',
     'r1-cuaderno': 'Llena esta hoja y mira dónde se te va la venta'
   };
   const g = G[new URLSearchParams(location.search).get('utm_content')];
@@ -103,12 +103,13 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <section class="banda blanco"><div class="c">
 <h2>Este workshop te va a ayudar a</h2>
 <ul class="lista" id="logros">
+<li><b>Tener tu mapa mínimo viable:</b> qué ya tienes, qué te falta y qué arreglar primero para armar tu sistema comercial</li>
 <li><b>Ver en qué paso pierdes la venta</b>, con tus números del último mes y no con una corazonada</li>
 <li><b>Saber cuánto te cuesta</b> ser la única persona que vende en tu negocio</li>
 <li><b>Decidir si ya puedes soltar el cierre</b> o qué te toca arreglar antes, aunque ya te haya fallado un vendedor</li>
 <li><b>Probar a un candidato</b> antes de darle un solo lead</li>
 </ul>
-<button class="btn az cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
 </div></section>
 
 <!-- 3. ESTO ME PASA -->
@@ -134,7 +135,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .hist .foto{width:min(100%,300px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 20%;margin:34px auto 0}
 .fugas{display:grid;gap:14px;margin-top:36px;text-align:left}
 .fugas li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 20px;align-items:start;padding:24px clamp(20px,3vw,32px);border-radius:28px;background:#fff;color:var(--negro)}
-.fugas i{grid-row:span 2;font-style:normal;font-weight:700;font-size:clamp(56px,7vw,84px);line-height:.86;letter-spacing:-.06em;color:var(--azul);min-width:.62em}
+.fugas i{grid-row:span 2;font-style:normal;font-weight:700;font-size:clamp(56px,7vw,84px);line-height:.86;letter-spacing:-.06em;color:#D9401F;min-width:.62em}
 .fugas h3{font-size:clamp(23px,2.3vw,30px)}
 .fugas p{font-size:18px;line-height:1.42}
 </style>
@@ -150,7 +151,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <li><i>3</i><h3>No das seguimiento</h3><p>Dijo “lo voy a pensar” y ahí quedó. Nadie tiene escrito qué pasa cuando alguien no cierra.</p></li>
 </ul>
 <p>En la clase encuentras la tuya con <mark>cinco números que ya tienes</mark> y sales sabiendo qué hacer con ella.</p>
-<button class="btn az cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
 </div></section>
 
 <!-- 5. PRUEBA -->
@@ -159,6 +160,13 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .antes{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,34px);margin-top:34px;font-weight:700;font-size:clamp(100px,16vw,190px);line-height:.82;letter-spacing:-.07em}
 .antes svg{width:.4em;height:.4em;flex:none}
 .antes+p{font-weight:700;font-size:clamp(23px,2.6vw,32px)!important;line-height:1.15!important;letter-spacing:-.03em}
+.duo{margin-top:34px;padding:clamp(32px,5vw,56px) clamp(22px,5vw,56px);border-radius:36px;background:var(--negro);color:#fff}
+.c>[data-si] .exito{margin:20px auto 0;max-width:20em;font-weight:700;font-size:clamp(25px,2.7vw,34px);line-height:1.15;letter-spacing:-.035em;text-wrap:balance}
+.duo+p{margin-top:28px}
+.duo a img{display:inline-block;width:128px;height:auto}.duo .antes{margin-top:26px}
+.duo dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px;padding-top:30px;border-top:1.5px solid #3D3D3D;text-align:left}
+.duo dt{font-weight:700;color:#FFD95A;font-size:18px}.duo dd{margin:6px 0 0;font-size:18px;line-height:1.4}
+@media(max-width:700px){.duo dl{grid-template-columns:minmax(0,1fr);gap:18px}}
 .testi{display:grid;gap:16px;margin-top:44px;text-align:left}
 .testi figure{padding:clamp(24px,3vw,36px);background:var(--gris);border-radius:28px}
 .testi strong{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.05;letter-spacing:-.045em}
@@ -170,11 +178,17 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <section class="banda blanco" id="prueba"><div class="c">
 <p class="duda" style="margin-top:0">“Suena bien, pero ¿a quién le ha funcionado?”</p>
 <div data-si="caso">
-<h2 style="margin-top:10px">A una app que ya estaba lista para delegar</h2>
-<div class="antes"><span>6</span><svg viewBox="0 0 40 40" fill="none" stroke="#2F5BFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="a"><path d="M4 20h31M23 7l13 13-13 13"/></svg><span>30</span></div>
-<p>vendedores en 3 meses y <mark>el triple de ventas</mark></p>
-<div class="txt"><p>Es una app de streaming para emprendedores, cliente de Closwork. Cambió a sus vendedores de planta por un equipo por comisión.</p>
-<p>¿Por qué funcionó? <b>Ya tenía leads constantes, una oferta vendida y su proceso por escrito.</b> Eso es lo que revisas en el ejercicio 3. Es un caso, no un resultado típico.</p></div>
+<h2 style="margin-top:10px">A DUO, la app de streaming para emprendedores</h2>
+<p class="exito">Uno de nuestros casos de éxito con el sistema implementado</p>
+<div class="duo">
+<a href="https://duo.zone" target="_blank" rel="noopener"><img src="assets/duo.svg" alt="DUO" width="94" height="44" loading="lazy"></a>
+<div class="antes"><span>6</span><svg viewBox="0 0 40 40" fill="none" stroke="#FF6B4A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-label="a"><path d="M4 20h31M23 7l13 13-13 13"/></svg><span>30</span></div>
+<p>personas vendiendo,<br>en 3 meses</p>
+<dl><div><dt>Antes</dt><dd>6 vendedores de planta, con horario de oficina.</dd></div>
+<div><dt>Qué cambió</dt><dd>Pasaron poco a poco a setters y closers por comisión.</dd></div>
+<div><dt>Cómo les fue</dt><dd><b>Triplicaron sus ventas</b> y el dueño ya no recluta ni capacita él mismo.</dd></div></dl>
+</div>
+<p>DUO ya tenía leads constantes y un sistema armado. <b>Eso es lo que revisas en el ejercicio 3.</b> Es su caso, no un resultado típico.</p>
 </div>
 <div class="testi" id="testi" hidden></div>
 </div></section>
@@ -184,9 +198,9 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .pasos ol{display:grid;gap:clamp(48px,6vw,72px);margin-top:44px;text-align:left}
 .capa{position:relative;padding:0 0 26px 7%}
 .capa>img{width:100%;height:auto;border-radius:20px}
-.capa div{position:absolute;left:0;bottom:0;max-width:66%;padding:14px 20px;border-radius:18px;background:var(--azul);color:#fff;font-weight:700;font-size:clamp(17px,1.8vw,21px);line-height:1.2;letter-spacing:-.02em;box-shadow:0 0 0 4px var(--gris)}
+.capa div{position:absolute;left:0;bottom:0;max-width:66%;padding:14px 20px;border-radius:18px;background:#FFD95A;color:var(--negro);font-weight:700;font-size:clamp(17px,1.8vw,21px);line-height:1.2;letter-spacing:-.02em;box-shadow:0 0 0 4px var(--gris)}
 .pasos li:nth-child(even) .capa{padding:0 7% 26px 0}
-.pasos li:nth-child(even) .capa div{left:auto;right:0;background:var(--negro)}
+.pasos li:nth-child(even) .capa div{left:auto;right:0;background:#D9D0FF}
 .np{display:inline-block;margin-top:22px;padding:7px 22px;border:1.5px solid var(--negro);border-radius:var(--r);font-weight:500;font-size:17px}
 .pasos h3{margin-top:14px;font-size:clamp(26px,3vw,36px);line-height:1.08}
 .pasos li p{margin-top:10px;font-size:clamp(18px,1.6vw,20px)}
@@ -212,7 +226,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .fila img{width:100%;height:auto;border-radius:12px;box-shadow:0 0 0 1.5px #0B0B0B}
 .hojaB p{font-size:clamp(18px,1.6vw,20px);line-height:1.48}
 .bonus{position:relative;margin-top:44px;padding:clamp(40px,5vw,56px) clamp(20px,5vw,56px) clamp(28px,4vw,44px);border-radius:36px;background:var(--negro);color:#fff}
-.et{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:10px 26px;border-radius:var(--r);background:#fff;color:var(--azul);font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap}
+.et{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);padding:10px 26px;border-radius:var(--r);background:#FF6B4A;color:var(--negro);font-weight:700;font-size:19px;line-height:1.2;white-space:nowrap}
 .bonus h3{font-size:clamp(29px,3.6vw,44px);line-height:1.05;text-wrap:balance}
 .bonus p{margin-top:16px;font-size:clamp(18px,1.6vw,20px);line-height:1.48}
 .app{margin-top:26px;border-radius:18px;overflow:hidden;border:6px solid #2B2B2B}
@@ -220,15 +234,17 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 @media(max-width:520px){.app img{height:230px;object-fit:cover;object-position:46% 0}}
 .pr{margin-top:clamp(44px,6vw,72px)}
 .pr ul{display:grid;gap:10px;max-width:470px;margin:0 auto;font-size:clamp(18px,1.7vw,21px);text-align:left}
-.pr li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid rgb(255 255 255/.5)}
+.pr li{display:flex;justify-content:space-between;gap:16px;padding-bottom:10px;border-bottom:1.5px solid rgb(11 11 11/.3)}
 .pr li span:last-child{flex:none;font-weight:700}
 .pr .hoy{margin-top:26px;font-weight:700;font-size:clamp(26px,3vw,36px);line-height:1;letter-spacing:-.04em}
 .pr .hoy b{display:block;margin-top:8px;font-size:clamp(104px,15vw,176px);line-height:.86;letter-spacing:-.07em}
-.sello{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;max-width:560px;margin:34px auto 0;padding:22px 24px;border-radius:28px;background:var(--negro);color:#fff;text-align:left;font-size:18px;line-height:1.42}
-.sello>b{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#fff;color:var(--azul);font-size:20px;line-height:1.02;text-align:center}
-@media(max-width:520px){.hojaB>.fila{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:16px;align-items:start}.fila img{height:104px;object-fit:cover;object-position:0 0}.hojaB .lap{width:92%}.sello{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}}
+.reg{display:block;font-size:clamp(22px,2.4vw,28px);font-weight:500;letter-spacing:-.03em}.reg s{font-weight:700;text-decoration-color:#D9401F;text-decoration-thickness:.13em}
+.lanz{display:inline-block;margin-top:16px;padding:9px 24px 11px;border-radius:var(--r);background:var(--negro);color:#fff;font-size:20px;letter-spacing:-.02em}
+
+
+@media(max-width:520px){.hojaB>.fila{grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:16px;align-items:start}.fila img{height:104px;object-fit:cover;object-position:0 0}.hojaB .lap{width:92%}}
 </style>
-<section class="recibe banda azul" id="precio"><div class="c">
+<section class="recibe banda sol" id="precio"><div class="c">
 <h2>Lo que vas a recibir</h2>
 <p>Lo abres hoy, en cuanto pagas.</p>
 <ul class="hojaB">
@@ -249,10 +265,9 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <li><span>Un mes de vendedor de planta*</span><span>$14,000</span></li>
 <li><span>Una hora tuya, si vale $500</span><span>$500</span></li>
 </ul>
-<p class="hoy">Encontrar tu fuga <b data-precio>$399</b></p>
+<p class="hoy"><span class="reg">Precio regular <s>$899 MXN</s></span><span class="lanz">Hoy, por lanzamiento</span><b data-precio>$399</b></p>
 <p style="margin-top:12px">pesos mexicanos, IVA incluido. Un solo pago.<span data-si="closeboard"><br><b>Con <span data-dias>30</span> días de acceso a la base de closers.</b></span></p>
-<button class="btn claro cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small>Acceso en cuanto pagas</small></button>
-<div class="sello" data-si="garantia"><b>7<br>días</b><p><b>Primero úsalo, después decides.</b> Ve la clase y llena el cuaderno. Si no te sirve, escribe a <span data-correo>kevin@closwork.com</span> y te devolvemos tu dinero.</p></div>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small>Acceso en cuanto pagas</small></button>
 <p class="chico" style="font-size:16px;margin-top:26px">* Estimado con salario mínimo 2027 y prestaciones, sin comisiones.</p>
 </div>
 </div></section>
@@ -280,7 +295,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 .cuenta input{width:150px;height:52px;padding:0 20px;border:1.5px solid var(--negro);border-radius:var(--r);background:#fff;color:var(--negro);font-family:inherit;font-weight:700;font-size:20px;text-align:right}
 .pild{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin-top:32px}
 .pild i{height:34px;border:2px solid var(--negro);border-radius:var(--r)}
-.pild i.si{background:var(--azul);border-color:var(--azul)}
+.pild i.si{background:#FF6B4A;border-color:#FF6B4A}
 .cuenta output{display:block;margin-top:24px;font-weight:700;font-size:clamp(27px,3.4vw,42px);line-height:1.1;letter-spacing:-.035em;text-wrap:balance}
 </style>
 <section class="cuenta banda"><div class="c">
@@ -293,7 +308,7 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <div class="pild" id="pildoras" aria-hidden="true"></div>
 <output id="resultado" for="llamadas cierres ticket">Cerraste 4 de 20. Dos cierres más al mes serían $30,000.</output>
 <p class="chico suave" style="font-size:16px">Es una cuenta de ejemplo para ver cuánto vale cada cierre, no una promesa de resultados.</p>
-<button class="btn az cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
 </div></section>
 
 <!-- 10. PREGUNTAS -->
@@ -310,7 +325,6 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 <h2>Preguntas antes de pagar</h2>
 <div class="q">
 <details open><summary>¿Es para mí?</summary><p>Sí, si te llegan leads, tú tomas casi todas las llamadas y vendes un servicio, asesoría o programa que se cierra platicando. No lo compres si todavía no te llegan leads, si tu oferta no se ha vendido varias veces o si quieres trabajar como closer.</p></details>
-<details data-si="garantia"><summary>¿Y si no me sirve?</summary><p>Escribe a <span data-correo>kevin@closwork.com</span> dentro de los 7 días después de tu compra, con el correo que usaste para pagar, y te devolvemos tu dinero.</p></details>
 <details><summary>No tengo tiempo. ¿Cuánto me va a quitar?</summary><p>45 minutos para la clase con los ejercicios. Es grabada, así que la ves cuando quieras y la puedes partir en dos.</p></details>
 <details><summary>¿Me sirve si vendo yo solo?</summary><p>Sí. Los ejercicios 1 y 2 y la auditoría son para tus propias llamadas. La entrevista y el roleplay los usas cuando quieras sumar a alguien.</p></details>
 <details><summary>¿Cómo recibo el acceso?</summary><p>En cuanto pagas llegas a una página con la clase y el cuaderno. La confirmación también te llega al correo de tu registro. Para volver otro día, entras con ese mismo correo. Se quedan contigo, en hasta 4 navegadores tuyos, y no hay cobros automáticos. <span data-si="clinica">Las clínicas en vivo duran 30 días.</span> <span data-si="closeboard">El acceso a la base de closers dura <span data-dias>30</span> días.</span></p></details>
@@ -322,11 +336,11 @@ mark{background:linear-gradient(transparent 62%,#B9C7FF 62% 94%,transparent 94%)
 </div></section>
 
 <!-- 11. CIERRE -->
-<section class="fin banda azul" style="overflow:hidden"><div class="c" style="max-width:860px">
+<section class="fin banda sol" style="overflow:hidden"><div class="c" style="max-width:860px">
 <h2 style="font-size:clamp(38px,5.6vw,72px)">El próximo <span class="nw">“lo voy a pensar”</span> ya tiene plan</h2>
-<p>Una clase de 45 minutos, tus números y la fuga marcada. Por <span data-precio>$399</span> pesos, un solo pago.</p>
-<button class="btn claro cta" type="button" data-comprar><span>Quiero encontrar mi fuga <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
-<ul class="trio"><li>Acceso inmediato</li><li data-si="garantia">7 días de garantía</li><li data-si="closeboard">Bonus: base de closers</li></ul>
+<p>Una clase de 45 minutos, tus números y tu mapa para empezar. Por <span data-precio>$399</span> pesos, un solo pago.</p>
+<button class="btn az cta" type="button" data-comprar><span>Quiero armar mi sistema <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span><small><span data-precio>$399</span> pesos, un solo pago</small></button>
+<ul class="trio"><li>Acceso inmediato</li><li>A tu ritmo</li><li data-si="closeboard">Bonus: base de closers</li></ul>
 </div></section>
 </main>
 
@@ -355,7 +369,7 @@ dialog input{width:100%;height:52px;padding:0 20px;border:1.5px solid var(--negr
 dialog .btn{width:100%;margin-top:6px}
 dialog .cerrar{background:none;border:0;font-family:inherit;font-size:16px;font-weight:500;min-height:44px;color:var(--negro);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 </style>
-<div class="fijo" id="fijo"><button class="btn az" type="button" data-comprar><span>Encontrar mi fuga por <span data-precio>$399</span></span></button></div>
+<div class="fijo" id="fijo"><button class="btn az" type="button" data-comprar><span>Armar mi sistema por <span data-precio>$399</span></span></button></div>
 <dialog id="datos" aria-label="Comprar el workshop">
 <div class="paso"><span>1. Tus datos</span><span>2. Pago seguro</span></div>
 <div class="res"><span>Clase, cuaderno y plantillas<span data-si="closeboard" style="display:block;font-size:16px;font-weight:500;letter-spacing:0">Bonus: <span data-dias>30</span> días en la base de closers</span></span><span><span data-precio>$399</span> MXN</span></div>
@@ -364,7 +378,7 @@ dialog .cerrar{background:none;border:0;font-family:inherit;font-size:16px;font-
 <label for="d-correo">Correo para tu acceso<input id="d-correo" type="email" autocomplete="email" required></label>
 <label for="d-tel">WhatsApp<input id="d-tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="33 1234 5678" required></label>
 <button class="btn az" type="submit">Continuar al pago</button>
-<p class="chico suave"><span data-si="garantia">7 días para pedir tu dinero de vuelta.</span> Pagas con tarjeta en Stripe. Usamos tus datos para darte acceso y resolver dudas de tu compra. <a href="https://closwork.com/aviso-de-privacidad">Aviso de privacidad</a>.</p>
+<p class="chico suave">Pagas con tarjeta en Stripe. Usamos tus datos para darte acceso y resolver dudas de tu compra. <a href="https://closwork.com/aviso-de-privacidad">Aviso de privacidad</a>.</p>
 <button class="cerrar" type="button" id="datos-x">Volver a la página</button>
 </form>
 </dialog>
@@ -376,6 +390,8 @@ dialog .cerrar{background:none;border:0;font-family:inherit;font-size:16px;font-
   const C = window.CW, X = window.CWX, $ = id => document.getElementById(id), previa = !C.stripe;
   const producto = { content_name: 'Workshop de cierre', value: C.valor, currency: C.moneda };
   X.evento('ViewContent', producto);
+  // Estrellas: solo con una calificación real de 5. Ver config.js
+  if (C.estrellas) { $('est').hidden = false; }
   if (C.clinicaFecha) $('fecha').textContent = 'La próxima es el ' + C.clinicaFecha + '.';
 
   // Íconos de las dos listas
@@ -384,7 +400,7 @@ dialog .cerrar{background:none;border:0;font-family:inherit;font-size:16px;font-
     li.innerHTML = '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="15" fill="' + color + '"/><path d="' + trazo + '" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     li.append(s);
   });
-  icono('logros', '#2F5BFF', 'M8.5 15.5l4.5 4.3 8.5-9');
+  icono('logros', '#0B0B0B', 'M8.5 15.5l4.5 4.3 8.5-9');
   icono('noes', '#0B0B0B', 'M10 10l10 10M20 10L10 20');
 
   // Cuenta
